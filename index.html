@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopper Rewards — Claim Your $1,000 Walmart Gift Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --walmart-blue: #0071dc;
+      --walmart-dark: #004f9a;
+      --walmart-yellow: #ffc220;
+      --walmart-yellow-hover: #f4b400;
+      --bg-page: #f3f6fa;
+      --text-main: #1a202c;
+      --text-muted: #5a6577;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      background-color: var(--walmart-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+    }
+
+    .top-bar strong {
+      color: var(--walmart-yellow);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .hero-card,
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 25px rgba(0, 35, 80, 0.06);
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e6f2ff;
+      color: var(--walmart-blue);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .highlight {
+      color: var(--walmart-blue);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    /* Gift Card Visual */
+    .gift-card {
+      background: linear-gradient(135deg, #0071dc 0%, #00468b 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      max-width: 340px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 12px 24px rgba(0, 113, 220, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .spark {
+      color: var(--walmart-yellow);
+      font-size: 1.6rem;
+    }
+
+    .card-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 14px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      opacity: 0.85;
+      letter-spacing: 0.04em;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      margin-bottom: 20px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--walmart-blue);
+      transition: width 0.3s ease;
+    }
+
+    /* Steps */
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .step h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--walmart-blue);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background-color: var(--walmart-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Result & Final CTA */
+    .check-icon {
+      width: 54px;
+      height: 54px;
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 1.75rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .result-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      background-color: var(--walmart-yellow);
+      color: #111827;
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(255, 194, 32, 0.45);
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--walmart-yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .urgency-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    /* Trust Row */
+    .trust-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .trust-item {
+      background: var(--card-bg);
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--walmart-dark);
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #718096;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+      .trust-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span>⚡ Limited Daily Allocation: <strong id="spots-left">14</strong> spots remaining today</span>
+  </div>
+
+  <main class="container">
+    <header class="hero-card">
+      <div class="badge">US Shopper Rewards Program</div>
+      <h1>Get a Chance to Win a <span class="highlight">$1,000 Walmart Gift Card!</span></h1>
+      <p class="subtitle">Answer 2 quick shopper questions below to check your eligibility and proceed to the official entry form.</p>
+
+      <div class="gift-card">
+        <div class="card-top">
+          <span class="store-name">Walmart</span>
+          <span class="spark">✳</span>
+        </div>
+        <div class="card-amount">$1,000</div>
+        <div class="card-footer">
+          <span>GIFT CARD REWARD</span>
+          <span>VALID IN-STORE &amp; ONLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="quiz-card" id="quiz-container">
+      <div class="progress-wrapper">
+        <div class="progress-labels">
+          <span id="step-label">Question 1 of 2</span>
+          <span id="progress-percent">50%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <div class="step active" id="step-1">
+        <h2>What do you usually buy most at Walmart?</h2>
+        <div class="options-grid">
+          <button type="button" class="option-btn" onclick="nextStep(1)">👕 Clothing &amp; Apparel</button>
+          <button type="button" class="option-btn" onclick="nextStep(1)">📱 Electronics &amp; Tech</button>
+          <button type="button" class="option-btn" onclick="nextStep(1)">🛒 Groceries &amp; Household</button>
+        </div>
+      </div>
+
+      <div class="step" id="step-2">
+        <h2>How often do you shop at Walmart?</h2>
+        <div class="options-grid">
+          <button type="button" class="option-btn" onclick="nextStep(2)">Every Week</button>
+          <button type="button" class="option-btn" onclick="nextStep(2)">1–3 Times a Month</button>
+          <button type="button" class="option-btn" onclick="nextStep(2)">A Few Times a Year</button>
+        </div>
+      </div>
+
+      <div class="step" id="step-3">
+        <div class="check-icon">✓</div>
+        <h2>Congratulations! You Qualify.</h2>
+        <p class="result-text">
+          Your answers have been recorded. Click the button below and submit your <strong>valid Email &amp; Zip Code</strong> on the next page to lock in your entry.
+        </p>
+
+        <a
+          id="cta-link"
+          href="https://nex.hoprly.com/a?p=o0J7HcGTDszVE2a&o=f0J7dOVKqwp2dTJ&s1=SUBID1HERE&s2=SUBID2HERE"
+          class="cta-btn"
+          rel="nofollow sponsored"
+        >
+          Continue to Claim $1,000 Card →
+        </a>
+
+        <p class="urgency-note">⚠️ Please enter valid information on the next step to confirm eligibility.</p>
+      </div>
+    </section>
+
+    <section class="trust-box">
+      <div class="trust-item">
+        <strong>✔ Free Entry</strong>
+        <span>Quick email &amp; zip verification</span>
+      </div>
+      <div class="trust-item">
+        <strong>✔ Instant Access</strong>
+        <span>Takes less than 60 seconds</span>
+      </div>
+      <div class="trust-item">
+        <strong>✔ US Residents</strong>
+        <span>18+ eligible to participate</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Disclaimer: This promotional website is an independent rewards portal and is not affiliated with, sponsored, or endorsed by Walmart Inc. Trademarks belong to their respective owners. Participation requires valid registration details; terms and sponsor conditions apply.
+    </p>
+  </footer>
+
+  <script>
+    function nextStep(currentStep) {
+      document.getElementById(`step-${currentStep}`).classList.remove('active');
+
+      if (currentStep === 1) {
+        document.getElementById('step-2').classList.add('active');
+        document.getElementById('step-label').textContent = 'Question 2 of 2';
+        document.getElementById('progress-percent').textContent = '100%';
+        document.getElementById('progress-bar').style.width = '100%';
+      } else if (currentStep === 2) {
+        document.getElementById('step-3').classList.add('active');
+        document.querySelector('.progress-wrapper').style.display = 'none';
+      }
+    }
+
+    (function syncSubIds() {
+      const params = new URLSearchParams(window.location.search);
+      const s1 = params.get('s1');
+      const s2 = params.get('s2');
+      const cta = document.getElementById('cta-link');
+      if (cta && (s1 || s2)) {
+        const url = new URL(cta.href);
+        if (s1) url.searchParams.set('s1', s1);
+        if (s2) url.searchParams.set('s2', s2);
+        cta.href = url.toString();
+      }
+    })();
+  </script>
+</body>
+</html>
